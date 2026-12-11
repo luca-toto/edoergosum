@@ -34,6 +34,8 @@ const year = new Date().getFullYear();
   .view h2 { font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600; color:var(--ink); margin-bottom:.6rem; font-family:system-ui, sans-serif; }
   .view p { font-family:system-ui, sans-serif; font-size:.95rem; color:var(--muted); line-height:1.6; }
   @keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .portrait { display:block; width:min(22rem, 100%); height:auto; margin:.6rem auto 0; border-radius:14px; }
+  .caption { margin-top:.6rem; font-family:Georgia, serif !important; font-size:1.1rem !important; color:var(--ink) !important; }
   .map { margin-top:1rem; width:100%; aspect-ratio:16/10; border:0; border-radius:14px; box-shadow:0 2px 14px rgba(0,0,0,.08); }
   /* Chat */
   #chat-open { position:fixed; right:1.2rem; bottom:1.2rem; z-index:20; box-shadow:0 4px 18px rgba(0,0,0,.15); }
@@ -64,12 +66,19 @@ const year = new Date().getFullYear();
   <h1>Edo Ergo Sum GmbH</h1>
 
   <nav class="links" aria-label="Ansichten">
+    <a class="btn tab" href="#uberuns" data-view="uberuns">Über uns</a>
     <a class="btn tab" href="#handelsregister" data-view="handelsregister">Handelsregister</a>
     <a class="btn tab" href="#routeplanen" data-view="routeplanen">Route planen</a>
     <a class="btn tab" href="#anfahrt" data-view="anfahrt">Anfahrt</a>
   </nav>
 
   <div class="views">
+    <section class="view" id="view-uberuns" hidden>
+      <h2>Über uns</h2>
+      <img class="portrait" src="luca.jpg" width="800" height="800" loading="lazy" alt="Illustration von Luca Toto">
+      <p class="caption">Luca Toto</p>
+    </section>
+
     <section class="view" id="view-handelsregister" hidden>
       <h2>Handelsregister</h2>
       <p>Edo Ergo Sum GmbH, eingetragen im Handelsregister des Kantons Zürich.<br>UID: CHE-159.791.706</p>
@@ -101,7 +110,7 @@ const year = new Date().getFullYear();
   <footer>&copy; {year} Edo Ergo Sum GmbH</footer>
   <script>
     // Ansichten per #hash, ohne Seitenwechsel und ohne Springen.
-    const views = ['handelsregister', 'routeplanen', 'anfahrt'];
+    const views = ['uberuns', 'handelsregister', 'routeplanen', 'anfahrt'];
     function show() {
       const v = location.hash.slice(1);
       document.querySelectorAll('.tab').forEach((t) => {
