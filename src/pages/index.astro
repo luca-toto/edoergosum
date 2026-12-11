@@ -7,8 +7,33 @@ const year = new Date().getFullYear();
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edo Ergo Sum GmbH</title>
-<meta name="description" content="Edo Ergo Sum GmbH, Zürich">
+<title>Edo Ergo Sum GmbH, Zürich</title>
+<meta name="description" content="Edo Ergo Sum GmbH, Hohlstrasse 192, 8004 Zürich. Impressum, Handelsregister und Anfahrt.">
+<link rel="canonical" href="https://edoergosum.ch/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#a3542b">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://edoergosum.ch/">
+<meta property="og:title" content="Edo Ergo Sum GmbH">
+<meta property="og:description" content="Edo, ergo sum. Zürich.">
+<meta property="og:image" content="https://edoergosum.ch/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_CH">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Edo Ergo Sum GmbH",
+  "legalName": "Edo Ergo Sum GmbH",
+  "url": "https://edoergosum.ch/",
+  "logo": "https://edoergosum.ch/apple-touch-icon.png",
+  "vatID": "CHE-159.791.706",
+  "address": { "@type": "PostalAddress", "streetAddress": "Hohlstrasse 192", "postalCode": "8004", "addressLocality": "Zürich", "addressCountry": "CH" },
+  "sameAs": ["https://www.zefix.ch/de/search/entity/list/firm/1033873"]
+})} />
 <style is:global>
   :root { --ink:#1d1b18; --muted:#6b645b; --bg:#f7f3ec; --accent:#a3542b; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -55,6 +80,15 @@ const year = new Date().getFullYear();
   .msg a { color:inherit; }
   #chat .choices { padding:.6rem; border-top:1px solid #e7dfd3; display:flex; flex-wrap:wrap; gap:.4rem; }
   #chat .choices button { font-size:.8rem; padding:.4rem .7rem; }
+  #lang { position:fixed; top:1rem; right:1rem; display:flex; gap:.2rem; font-family:system-ui, sans-serif; z-index:15; }
+  #lang button { background:none; border:1px solid transparent; border-radius:999px; padding:.3rem .6rem; font-size:.8rem; color:var(--muted); cursor:pointer; }
+  #lang button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
+  .footlinks { margin-top:1rem; display:flex; gap:1rem; justify-content:center; font-family:system-ui, sans-serif; font-size:.85rem; }
+  .footlinks a { color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+  .footlinks a[aria-current="page"] { color:var(--accent); font-weight:600; }
+  .view.legal { text-align:left; }
+  .view.legal h3 { font-family:system-ui, sans-serif; font-size:.9rem; color:var(--ink); margin:1rem 0 .2rem; }
+  .view.legal p { font-size:.88rem; }
   h1 { cursor:default; user-select:none; }
   .food { position:fixed; top:-3rem; font-size:2rem; pointer-events:none; animation:fall linear forwards; z-index:10; }
   @keyframes fall { to { transform:translateY(110vh) rotate(540deg); } }
@@ -65,19 +99,23 @@ const year = new Date().getFullYear();
 </style>
 </head>
 <body>
+  <div id="lang" role="group" aria-label="Sprache / Language">
+    <button data-lang="de" aria-pressed="true">DE</button><button data-lang="en" aria-pressed="false">EN</button>
+  </div>
   <div class="motto">Edo, ergo sum</div>
   <h1>Edo Ergo Sum GmbH</h1>
 
   <nav class="links" aria-label="Ansichten">
-    <a class="btn tab" href="#uberuns" data-view="uberuns">Über uns</a>
-    <a class="btn tab" href="#handelsregister" data-view="handelsregister">Handelsregister</a>
-    <a class="btn tab" href="#routeplanen" data-view="routeplanen">Route planen</a>
-    <a class="btn tab" href="#anfahrt" data-view="anfahrt">Anfahrt</a>
+    <a class="btn tab" href="#uberuns" data-view="uberuns" data-i18n="nav.uberuns">Über uns</a>
+    <a class="btn tab" href="#kontakt" data-view="kontakt" data-i18n="nav.kontakt">Kontakt</a>
+    <a class="btn tab" href="#handelsregister" data-view="handelsregister" data-i18n="nav.hr">Handelsregister</a>
+    <a class="btn tab" href="#routeplanen" data-view="routeplanen" data-i18n="nav.route">Route planen</a>
+    <a class="btn tab" href="#anfahrt" data-view="anfahrt" data-i18n="nav.anfahrt">Anfahrt</a>
   </nav>
 
   <div class="views">
     <section class="view" id="view-uberuns" hidden>
-      <h2>Über uns</h2>
+      <h2 data-i18n="nav.uberuns">Über uns</h2>
       <div class="team">
         <figure>
           <img class="portrait" src="luca.jpg" width="800" height="800" loading="lazy" alt="Illustration von Luca">
@@ -90,38 +128,62 @@ const year = new Date().getFullYear();
       </div>
     </section>
 
+    <section class="view" id="view-kontakt" hidden>
+      <h2 data-i18n="nav.kontakt">Kontakt</h2>
+      <p data-i18n="kontakt.text">Edo Ergo Sum GmbH<br>Hohlstrasse 192<br>8004 Zürich, Schweiz</p>
+      <!--KONTAKT_MAIL-->
+    </section>
+
     <section class="view" id="view-handelsregister" hidden>
-      <h2>Handelsregister</h2>
-      <p>Edo Ergo Sum GmbH, eingetragen im Handelsregister des Kantons Zürich.<br>UID: CHE-159.791.706</p>
-      <a class="btn primary ext" href="https://www.zefix.ch/de/search/entity/list/firm/1033873" target="_blank" rel="noopener">Eintrag auf Zefix öffnen ↗</a>
+      <h2 data-i18n="nav.hr">Handelsregister</h2>
+      <p data-i18n="hr.text">Edo Ergo Sum GmbH, eingetragen im Handelsregister des Kantons Zürich.<br>UID: CHE-159.791.706</p>
+      <a class="btn primary ext" href="https://www.zefix.ch/de/search/entity/list/firm/1033873" target="_blank" rel="noopener" data-i18n="hr.btn">Eintrag auf Zefix öffnen ↗</a>
     </section>
 
     <section class="view" id="view-routeplanen" hidden>
-      <h2>Route planen</h2>
-      <p>Ziel: Hohlstrasse 192, 8004 Zürich.<br>Der Button öffnet Google Maps in einem neuen Tab und plant die Route von deinem Standort.</p>
-      <a class="btn primary ext" href="https://www.google.com/maps/dir/?api=1&destination=Hohlstrasse+192,+8004+Z%C3%BCrich" target="_blank" rel="noopener">Route in Google Maps öffnen ↗</a>
+      <h2 data-i18n="nav.route">Route planen</h2>
+      <p data-i18n="route.text">Ziel: Hohlstrasse 192, 8004 Zürich.<br>Der Button öffnet Google Maps in einem neuen Tab und plant die Route von deinem Standort.</p>
+      <a class="btn primary ext" href="https://www.google.com/maps/dir/?api=1&destination=Hohlstrasse+192,+8004+Z%C3%BCrich" target="_blank" rel="noopener" data-i18n="route.btn">Route in Google Maps öffnen ↗</a>
     </section>
 
     <section class="view" id="view-anfahrt" hidden>
-      <h2>Anfahrt</h2>
+      <h2 data-i18n="nav.anfahrt">Anfahrt</h2>
       <p>Hohlstrasse 192, 8004 Zürich</p>
       <iframe class="map" title="Karte: Hohlstrasse 192, 8004 Zürich" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         data-src="https://maps.google.com/maps?q=Hohlstrasse%20192%2C%208004%20Z%C3%BCrich&z=16&output=embed"></iframe>
     </section>
+    <section class="view legal" id="view-datenschutz" hidden>
+      <h2 data-i18n="nav.datenschutz">Datenschutz</h2>
+      <div data-i18n="ds.body">
+        <h3>Verantwortlich</h3>
+        <p>Edo Ergo Sum GmbH, Hohlstrasse 192, 8004 Zürich, Schweiz.</p>
+        <h3>Keine Cookies, kein Tracking</h3>
+        <p>Diese Seite setzt keine Cookies und nutzt keine Analyse- oder Werbedienste. Deine Sprachwahl speichern wir nur lokal in deinem Browser.</p>
+        <h3>Hosting</h3>
+        <p>Die Seite wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse und Zeitpunkt, um die Seite auszuliefern und abzusichern.</p>
+        <h3>Google Maps</h3>
+        <p>Die Karte unter „Anfahrt“ lädt erst, wenn du diese Ansicht öffnest. Dann werden Daten wie deine IP-Adresse an Google (Google LLC, USA) übermittelt. Für „Route planen“ verlässt du die Seite über einen Link zu Google Maps.</p>
+        <h3>Externe Links</h3>
+        <p>Links zu Zefix, dem UID-Register und Google Maps führen zu Angeboten Dritter. Dort gelten deren Datenschutzbestimmungen.</p>
+        <h3>Deine Rechte</h3>
+        <p>Du kannst Auskunft, Berichtigung oder Löschung deiner Daten verlangen. Schreib uns an die oben genannte Adresse.</p>
+        <p style="margin-top:.8rem">Stand: Dezember 2026</p>
+      </div>
+    </section>
   </div>
 
   <section id="impressum">
-    <h2>Impressum</h2>
-    <p>Edo Ergo Sum GmbH<br>Hohlstrasse 192<br>8004 Zürich, Schweiz</p>
-    <p>Geschäftsführer: Luca Toto<br>UID: <a href="https://www.uid.admin.ch/Detail.aspx?uid_id=CHE159791706" target="_blank" rel="noopener" style="color:inherit">CHE-159.791.706</a><br>
-    Handelsregister: <a href="https://www.zefix.ch/de/search/entity/list/firm/1033873" target="_blank" rel="noopener" style="color:inherit">Kanton Zürich (Zefix)</a></p>
-    <p style="margin-top:.8rem;font-size:.78rem">Die Karte unter „Anfahrt“ stammt von Google Maps. Erst wenn du sie öffnest, werden Daten an Google übermittelt.</p>
+    <h2 data-i18n="imp.title">Impressum</h2>
+    <p data-i18n="imp.addr">Edo Ergo Sum GmbH<br>Hohlstrasse 192<br>8004 Zürich, Schweiz</p>
+    <p><span data-i18n="imp.gf">Geschäftsführer</span>: Luca Toto<br>UID: <a href="https://www.uid.admin.ch/Detail.aspx?uid_id=CHE159791706" target="_blank" rel="noopener" style="color:inherit">CHE-159.791.706</a><br>
+    <span data-i18n="nav.hr">Handelsregister</span>: <a href="https://www.zefix.ch/de/search/entity/list/firm/1033873" target="_blank" rel="noopener" style="color:inherit" data-i18n="imp.hrlink">Kanton Zürich (Zefix)</a></p>
+    <div class="footlinks"><a class="tab" href="#datenschutz" data-view="datenschutz" data-i18n="nav.datenschutz">Datenschutz</a></div>
   </section>
 
   <footer>&copy; {year} Edo Ergo Sum GmbH</footer>
   <script>
     // Ansichten per #hash, ohne Seitenwechsel und ohne Springen.
-    const views = ['uberuns', 'handelsregister', 'routeplanen', 'anfahrt'];
+    const views = ['uberuns', 'kontakt', 'handelsregister', 'routeplanen', 'anfahrt', 'datenschutz'];
     function show() {
       const v = location.hash.slice(1);
       document.querySelectorAll('.tab').forEach((t) => {
@@ -139,55 +201,114 @@ const year = new Date().getFullYear();
     addEventListener('hashchange', show);
     show();
   </script>
-  <button id="chat-open" class="btn primary" aria-controls="chat" aria-expanded="false">💬 Fragen?</button>
+  <button id="chat-open" class="btn primary" aria-controls="chat" aria-expanded="false" data-i18n="chat.open">💬 Fragen?</button>
   <div id="chat" role="dialog" aria-label="Fragen zur Edo Ergo Sum GmbH">
-    <header><span>Edo, der Auskunftsbot</span><button id="chat-close" aria-label="Schliessen">×</button></header>
+    <header><span data-i18n="chat.title">Edo, der Auskunftsbot</span><button id="chat-close" aria-label="Schliessen">×</button></header>
     <div class="log" aria-live="polite"></div>
     <div class="choices"></div>
   </div>
   <script>
-    // Auswahl-Chatbot: nur vordefinierte Fragen, nur öffentlich im Handelsregister einsehbare Angaben.
-        const QA = [
-      ['Was macht die Firma?', 'Laut Handelsregister bezweckt die Edo Ergo Sum GmbH die Führung von Gaststätten aller Art.'],
-      ['Wo ist der Sitz?', 'Sitz ist Zürich. Adresse: Hohlstrasse 192, 8004 Zürich.'],
-      ['Wie komme ich hin?', 'Die Karte siehst du unter <a href="#anfahrt">Anfahrt</a>, die Route planst du unter <a href="#routeplanen">Route planen</a>.'],
-      ['Welche Rechtsform?', 'Gesellschaft mit beschränkter Haftung (GmbH), eingetragen im Handelsregister des Kantons Zürich.'],
-      ['Wer führt die Firma?', 'Gesellschafter und Geschäftsführer ist Luca Toto, so wie im Handelsregister eingetragen.'],
-      ['UID / Handelsregister?', 'UID: CHE-159.791.706. Den Link zum öffentlichen Eintrag findest du unter <a href="#handelsregister">Handelsregister</a>.'],
-      ['Was heisst „Edo ergo sum“?', 'Latein für „Ich esse, also bin ich.“ Frei nach Descartes, nur leckerer. 🍝'],
-    ];
+    // Sprachen (DE/EN) und Auswahl-Chatbot. Chatbot: nur vordefinierte Fragen, nur öffentlich einsehbare Angaben.
+    const T = {
+      de: {
+        'nav.uberuns': 'Über uns', 'nav.kontakt': 'Kontakt', 'nav.hr': 'Handelsregister', 'nav.route': 'Route planen', 'nav.anfahrt': 'Anfahrt', 'nav.datenschutz': 'Datenschutz',
+        'hr.btn': 'Eintrag auf Zefix öffnen ↗', 'route.btn': 'Route in Google Maps öffnen ↗',
+        'imp.title': 'Impressum', 'imp.gf': 'Geschäftsführer', 'imp.hrlink': 'Kanton Zürich (Zefix)',
+        'chat.open': '💬 Fragen?', 'chat.title': 'Edo, der Auskunftsbot', 'kontakt.mailbtn': 'E-Mail schreiben ✉',
+        'chat.hello': 'Grüezi! Ich bin Edo. Wähl eine Frage aus, ich antworte mit dem, was öffentlich bekannt ist.',
+      },
+      en: {
+        'nav.uberuns': 'About us', 'nav.kontakt': 'Contact', 'nav.hr': 'Commercial register', 'nav.route': 'Plan route', 'nav.anfahrt': 'Directions', 'nav.datenschutz': 'Privacy',
+        'hr.text': 'Edo Ergo Sum GmbH, registered in the commercial register of the Canton of Zurich.<br>UID: CHE-159.791.706',
+        'hr.btn': 'Open entry on Zefix ↗',
+        'route.text': 'Destination: Hohlstrasse 192, 8004 Zurich.<br>The button opens Google Maps in a new tab and plans the route from your location.',
+        'route.btn': 'Open route in Google Maps ↗',
+        'kontakt.text': 'Edo Ergo Sum GmbH<br>Hohlstrasse 192<br>8004 Zurich, Switzerland',
+        'imp.title': 'Legal notice', 'imp.addr': 'Edo Ergo Sum GmbH<br>Hohlstrasse 192<br>8004 Zurich, Switzerland', 'imp.gf': 'Managing director', 'imp.hrlink': 'Canton of Zurich (Zefix)',
+        'chat.open': '💬 Questions?', 'chat.title': 'Edo, the info bot', 'kontakt.mailbtn': 'Send an email ✉',
+        'chat.hello': 'Hi! I am Edo. Pick a question and I will answer with what is publicly known.',
+        'ds.body': `<h3>Controller</h3><p>Edo Ergo Sum GmbH, Hohlstrasse 192, 8004 Zurich, Switzerland.</p>
+          <h3>No cookies, no tracking</h3><p>This site sets no cookies and uses no analytics or advertising services. Your language choice is stored only locally in your browser.</p>
+          <h3>Hosting</h3><p>The site is served via GitHub Pages (GitHub Inc., USA). When you visit, GitHub processes technically necessary data such as IP address and time to deliver and secure the site.</p>
+          <h3>Google Maps</h3><p>The map under "Directions" only loads when you open that view. Data such as your IP address is then transmitted to Google (Google LLC, USA). "Plan route" takes you to Google Maps via a link.</p>
+          <h3>External links</h3><p>Links to Zefix, the UID register and Google Maps lead to third-party services, whose privacy policies apply.</p>
+          <h3>Your rights</h3><p>You may request access to, correction or deletion of your data. Write to us at the address above.</p>
+          <p style="margin-top:.8rem">Last updated: December 2026</p>`,
+      },
+    };
+    const QA = {
+      de: [
+        ['Was macht die Firma?', 'Laut Handelsregister bezweckt die Edo Ergo Sum GmbH die Führung von Gaststätten aller Art.'],
+        ['Wo ist der Sitz?', 'Sitz ist Zürich. Adresse: Hohlstrasse 192, 8004 Zürich.'],
+        ['Wie komme ich hin?', 'Die Karte siehst du unter <a href="#anfahrt">Anfahrt</a>, die Route planst du unter <a href="#routeplanen">Route planen</a>.'],
+        ['Welche Rechtsform?', 'Gesellschaft mit beschränkter Haftung (GmbH), eingetragen im Handelsregister des Kantons Zürich.'],
+        ['Wer führt die Firma?', 'Gesellschafter und Geschäftsführer ist Luca Toto, so wie im Handelsregister eingetragen.'],
+        ['UID / Handelsregister?', 'UID: CHE-159.791.706. Den Link zum öffentlichen Eintrag findest du unter <a href="#handelsregister">Handelsregister</a>.'],
+        ['Was heisst „Edo ergo sum“?', 'Latein für „Ich esse, also bin ich.“ Frei nach Descartes, nur leckerer. 🍝'],
+      ],
+      en: [
+        ['What does the company do?', 'According to the commercial register, Edo Ergo Sum GmbH operates restaurants and hospitality businesses of all kinds.'],
+        ['Where is it based?', 'Registered office: Zurich. Address: Hohlstrasse 192, 8004 Zurich.'],
+        ['How do I get there?', 'See the map under <a href="#anfahrt">Directions</a>, or plan your trip under <a href="#routeplanen">Plan route</a>.'],
+        ['What legal form?', 'Limited liability company (GmbH), registered in the commercial register of the Canton of Zurich.'],
+        ['Who runs it?', 'Partner and managing director is Luca Toto, as entered in the commercial register.'],
+        ['UID / register?', 'UID: CHE-159.791.706. The link to the public entry is under <a href="#handelsregister">Commercial register</a>.'],
+        ['What does "Edo ergo sum" mean?', 'Latin for "I eat, therefore I am." Descartes, but tastier. 🍝'],
+      ],
+    };
+    const DE = {};
+    document.querySelectorAll('[data-i18n]').forEach((el) => { const k = el.dataset.i18n; if (!(k in DE)) DE[k] = el.innerHTML; });
+    let lang = 'de';
+    try { lang = localStorage.getItem('lang') || (navigator.language || 'de').slice(0, 2); } catch (e) {}
+    if (!T[lang]) lang = 'de';
+    window.siteLang = () => lang;
+
     const box = document.getElementById('chat'), log = box.querySelector('.log'), choices = box.querySelector('.choices');
     const openBtn = document.getElementById('chat-open');
+    let started = false;
     function say(html, who) {
       const m = document.createElement('div'); m.className = 'msg ' + who; m.innerHTML = html;
       log.appendChild(m); log.scrollTop = log.scrollHeight;
     }
-    function renderChoices() {
+    function startChat() {
+      log.innerHTML = ''; started = true;
+      say(T[lang]['chat.hello'], 'bot');
       choices.innerHTML = '';
-      QA.forEach(([q, a]) => {
+      QA[lang].forEach(([q, a]) => {
         const b = document.createElement('button'); b.className = 'btn'; b.textContent = q;
         b.onclick = () => { say(q, 'me'); setTimeout(() => say(a, 'bot'), 350); };
         choices.appendChild(b);
       });
     }
-    let started = false;
     function toggle(open) {
       box.classList.toggle('open', open); openBtn.setAttribute('aria-expanded', open);
-      if (open && !started) { started = true; say('Grüezi! Ich bin Edo. Wähl eine Frage aus, ich antworte mit dem, was öffentlich bekannt ist.', 'bot'); renderChoices(); }
+      if (open && !started) startChat();
     }
     openBtn.onclick = () => toggle(!box.classList.contains('open'));
     document.getElementById('chat-close').onclick = () => toggle(false);
+
+    function setLang(l) {
+      lang = l;
+      try { localStorage.setItem('lang', l); } catch (e) {}
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.dataset.i18n;
+        el.innerHTML = (l === 'de' ? DE[k] : (T[l][k] ?? DE[k]));
+      });
+      document.querySelectorAll('#lang button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === l));
+      if (started) startChat();
+    }
+    document.querySelectorAll('#lang button').forEach((b) => b.onclick = () => setLang(b.dataset.lang));
+    setLang(lang);
   </script>
   <div id="toast" role="status"></div>
   <script>
     // Easter Egg: "edo" tippen oder 5x auf den Namen klicken.
     const foods = ['🍝','🍕','🍦','🥐','🧀','🍷','🥖','🍰','🍤','🫒','🍋','☕'];
-    const quotes = [
-      'Cogito? Nein. Edo, ergo sum. 🍝',
-      'Ich esse, also bin ich. – frei nach Descartes',
-      'Mens sana in corpore pasta.',
-      'Veni, vidi, edi.',
-    ];
+    const quotesByLang = {
+      de: ['Cogito? Nein. Edo, ergo sum. 🍝', 'Ich esse, also bin ich. – frei nach Descartes', 'Mens sana in corpore pasta.', 'Veni, vidi, edi.'],
+      en: ['Cogito? Nope. Edo, ergo sum. 🍝', 'I eat, therefore I am. – loosely after Descartes', 'Mens sana in corpore pasta.', 'Veni, vidi, edi.'],
+    };
     let busy = false, q = 0;
     function feast() {
       if (busy) return; busy = true;
@@ -202,6 +323,7 @@ const year = new Date().getFullYear();
         f.addEventListener('animationend', () => f.remove());
       }
       const t = document.getElementById('toast');
+      const quotes = quotesByLang[window.siteLang ? window.siteLang() : 'de'] || quotesByLang.de;
       t.textContent = quotes[q++ % quotes.length];
       t.classList.add('show');
       setTimeout(() => { t.classList.remove('show'); busy = false; }, 4500);
