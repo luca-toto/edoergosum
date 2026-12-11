@@ -20,6 +20,29 @@ const year = new Date().getFullYear();
   section { margin-top:3.5rem; font-family: system-ui, sans-serif; font-size:.9rem; color:var(--muted); line-height:1.7; }
   section h2 { font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600; color:var(--ink); margin-bottom:.6rem; }
   footer { margin-top:2.5rem; font-family: system-ui, sans-serif; font-size:.8rem; color:var(--muted); }
+  .links { display:flex; gap:.7rem; flex-wrap:wrap; justify-content:center; margin-top:1.4rem; }
+  .btn { display:inline-block; font-family:system-ui, sans-serif; font-size:.9rem; text-decoration:none;
+         color:var(--ink); border:1px solid #d8cfc2; background:#fffdf9; padding:.6rem 1.1rem; border-radius:999px;
+         transition:background .2s, border-color .2s; cursor:pointer; }
+  .btn:hover, .btn:focus-visible { background:#fff; border-color:var(--accent); outline:none; }
+  .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn.primary:hover { background:#8c4623; }
+  .map { margin-top:1rem; width:min(40rem, 90vw); aspect-ratio:16/10; border:0; border-radius:14px; box-shadow:0 2px 14px rgba(0,0,0,.08); }
+  /* Chat */
+  #chat-open { position:fixed; right:1.2rem; bottom:1.2rem; z-index:20; box-shadow:0 4px 18px rgba(0,0,0,.15); }
+  #chat { position:fixed; right:1.2rem; bottom:4.6rem; width:min(22rem, calc(100vw - 2.4rem)); max-height:70vh;
+          display:none; flex-direction:column; background:#fffdf9; border:1px solid #d8cfc2; border-radius:16px;
+          box-shadow:0 8px 30px rgba(0,0,0,.15); z-index:20; overflow:hidden; text-align:left; font-family:system-ui, sans-serif; }
+  #chat.open { display:flex; }
+  #chat header { padding:.8rem 1rem; background:var(--ink); color:var(--bg); display:flex; justify-content:space-between; align-items:center; font-size:.95rem; }
+  #chat header button { background:none; border:0; color:var(--bg); font-size:1.2rem; cursor:pointer; }
+  #chat .log { padding:.8rem; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:.5rem; font-size:.9rem; line-height:1.45; }
+  .msg { padding:.55rem .8rem; border-radius:12px; max-width:88%; }
+  .msg.bot { background:#efe8dd; align-self:flex-start; }
+  .msg.me { background:var(--accent); color:#fff; align-self:flex-end; }
+  .msg a { color:inherit; }
+  #chat .choices { padding:.6rem; border-top:1px solid #e7dfd3; display:flex; flex-wrap:wrap; gap:.4rem; }
+  #chat .choices button { font-size:.8rem; padding:.4rem .7rem; }
   h1 { cursor:default; user-select:none; }
   .food { position:fixed; top:-3rem; font-size:2rem; pointer-events:none; animation:fall linear forwards; z-index:10; }
   @keyframes fall { to { transform:translateY(110vh) rotate(540deg); } }
@@ -33,13 +56,68 @@ const year = new Date().getFullYear();
   <div class="motto">Edo, ergo sum</div>
   <h1>Edo Ergo Sum GmbH</h1>
 
+  <div class="links">
+    <a class="btn primary" href="https://www.zefix.ch/de/search/entity/list/firm/1033873" target="_blank" rel="noopener">Handelsregister (Zefix)</a>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Hohlstrasse+192,+8004+Z%C3%BCrich" target="_blank" rel="noopener">Route planen</a>
+    <a class="btn" href="#anfahrt">Anfahrt</a>
+  </div>
+
+  <section id="anfahrt">
+    <h2>Anfahrt</h2>
+    <p>Hohlstrasse 192, 8004 Zürich</p>
+    <iframe class="map" title="Karte: Hohlstrasse 192, 8004 Zürich" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=Hohlstrasse%20192%2C%208004%20Z%C3%BCrich&z=16&output=embed"></iframe>
+  </section>
+
   <section id="impressum">
     <h2>Impressum</h2>
     <p>Edo Ergo Sum GmbH<br>Hohlstrasse 192<br>8004 Zürich, Schweiz</p>
-    <p>Geschäftsführer: Luca Toto<br>UID: CHE-159.791.706</p>
+    <p>Geschäftsführer: Luca Toto<br>UID: <a href="https://www.uid.admin.ch/Detail.aspx?uid_id=CHE159791706" target="_blank" rel="noopener" style="color:inherit">CHE-159.791.706</a><br>
+    Handelsregister: <a href="https://www.zefix.ch/de/search/entity/list/firm/1033873" target="_blank" rel="noopener" style="color:inherit">Kanton Zürich (Zefix)</a></p>
+    <p style="margin-top:.8rem;font-size:.78rem">Diese Seite bettet Google Maps ein. Beim Laden der Karte werden Daten an Google übermittelt.</p>
   </section>
 
   <footer>&copy; {year} Edo Ergo Sum GmbH</footer>
+  <button id="chat-open" class="btn primary" aria-controls="chat" aria-expanded="false">💬 Fragen?</button>
+  <div id="chat" role="dialog" aria-label="Fragen zur Edo Ergo Sum GmbH">
+    <header><span>Edo, der Auskunftsbot</span><button id="chat-close" aria-label="Schliessen">×</button></header>
+    <div class="log" aria-live="polite"></div>
+    <div class="choices"></div>
+  </div>
+  <script>
+    // Auswahl-Chatbot: nur vordefinierte Fragen, nur öffentlich im Handelsregister einsehbare Angaben.
+    const ZEFIX = 'https://www.zefix.ch/de/search/entity/list/firm/1033873';
+    const QA = [
+      ['Was macht die Firma?', 'Laut Handelsregister bezweckt die Edo Ergo Sum GmbH die Führung von Gaststätten aller Art.'],
+      ['Wo ist der Sitz?', 'Sitz ist Zürich. Adresse: Hohlstrasse 192, 8004 Zürich.'],
+      ['Wie komme ich hin?', 'Die Karte findest du unter <a href="#anfahrt">Anfahrt</a>, oder direkt <a href="https://www.google.com/maps/dir/?api=1&destination=Hohlstrasse+192,+8004+Z%C3%BCrich" target="_blank" rel="noopener">Route in Google Maps planen</a>.'],
+      ['Welche Rechtsform?', 'Gesellschaft mit beschränkter Haftung (GmbH), eingetragen im Handelsregister des Kantons Zürich.'],
+      ['Wer führt die Firma?', 'Gesellschafter und Geschäftsführer ist Luca Toto, so wie im Handelsregister eingetragen.'],
+      ['UID / Handelsregister?', 'UID: CHE-159.791.706. Den öffentlichen Eintrag findest du auf <a href="' + ZEFIX + '" target="_blank" rel="noopener">Zefix</a>.'],
+      ['Was heisst „Edo ergo sum“?', 'Latein für „Ich esse, also bin ich.“ Frei nach Descartes, nur leckerer. 🍝'],
+    ];
+    const box = document.getElementById('chat'), log = box.querySelector('.log'), choices = box.querySelector('.choices');
+    const openBtn = document.getElementById('chat-open');
+    function say(html, who) {
+      const m = document.createElement('div'); m.className = 'msg ' + who; m.innerHTML = html;
+      log.appendChild(m); log.scrollTop = log.scrollHeight;
+    }
+    function renderChoices() {
+      choices.innerHTML = '';
+      QA.forEach(([q, a]) => {
+        const b = document.createElement('button'); b.className = 'btn'; b.textContent = q;
+        b.onclick = () => { say(q, 'me'); setTimeout(() => say(a, 'bot'), 350); };
+        choices.appendChild(b);
+      });
+    }
+    let started = false;
+    function toggle(open) {
+      box.classList.toggle('open', open); openBtn.setAttribute('aria-expanded', open);
+      if (open && !started) { started = true; say('Grüezi! Ich bin Edo. Wähl eine Frage aus, ich antworte mit dem, was öffentlich bekannt ist.', 'bot'); renderChoices(); }
+    }
+    openBtn.onclick = () => toggle(!box.classList.contains('open'));
+    document.getElementById('chat-close').onclick = () => toggle(false);
+  </script>
   <div id="toast" role="status"></div>
   <script>
     // Easter Egg: "edo" tippen oder 5x auf den Namen klicken.
