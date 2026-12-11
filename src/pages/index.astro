@@ -20,6 +20,13 @@ const year = new Date().getFullYear();
   section { margin-top:3.5rem; font-family: system-ui, sans-serif; font-size:.9rem; color:var(--muted); line-height:1.7; }
   section h2 { font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600; color:var(--ink); margin-bottom:.6rem; }
   footer { margin-top:2.5rem; font-family: system-ui, sans-serif; font-size:.8rem; color:var(--muted); }
+  h1 { cursor:default; user-select:none; }
+  .food { position:fixed; top:-3rem; font-size:2rem; pointer-events:none; animation:fall linear forwards; z-index:10; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(540deg); } }
+  #toast { position:fixed; left:50%; bottom:2rem; transform:translateX(-50%) translateY(2rem); opacity:0;
+           background:var(--ink); color:var(--bg); padding:.8rem 1.4rem; border-radius:999px; font-size:1rem;
+           transition:all .4s ease; z-index:11; pointer-events:none; }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -33,5 +40,45 @@ const year = new Date().getFullYear();
   </section>
 
   <footer>&copy; {year} Edo Ergo Sum GmbH</footer>
+  <div id="toast" role="status"></div>
+  <script>
+    // Easter Egg: "edo" tippen oder 5x auf den Namen klicken.
+    const foods = ['🍝','🍕','🍦','🥐','🧀','🍷','🥖','🍰','🍤','🫒','🍋','☕'];
+    const quotes = [
+      'Cogito? Nein. Edo, ergo sum. 🍝',
+      'Ich esse, also bin ich. – frei nach Descartes',
+      'Mens sana in corpore pasta.',
+      'Veni, vidi, edi.',
+    ];
+    let busy = false, q = 0;
+    function feast() {
+      if (busy) return; busy = true;
+      for (let i = 0; i < 60; i++) {
+        const f = document.createElement('span');
+        f.className = 'food';
+        f.textContent = foods[Math.floor(Math.random() * foods.length)];
+        f.style.left = Math.random() * 100 + 'vw';
+        f.style.animationDuration = 2.5 + Math.random() * 2.5 + 's';
+        f.style.animationDelay = Math.random() * 1.5 + 's';
+        document.body.appendChild(f);
+        f.addEventListener('animationend', () => f.remove());
+      }
+      const t = document.getElementById('toast');
+      t.textContent = quotes[q++ % quotes.length];
+      t.classList.add('show');
+      setTimeout(() => { t.classList.remove('show'); busy = false; }, 4500);
+    }
+    let typed = '';
+    addEventListener('keydown', (e) => {
+      typed = (typed + e.key.toLowerCase()).slice(-3);
+      if (typed === 'edo') feast();
+    });
+    let clicks = 0, timer;
+    document.querySelector('h1').addEventListener('click', () => {
+      clearTimeout(timer); timer = setTimeout(() => clicks = 0, 1500);
+      if (++clicks >= 5) { clicks = 0; feast(); }
+    });
+    console.log('%cEdo, ergo sum.', 'font:2em Georgia;color:#a3542b', '\nPsst: tipp "edo" oder klick 5x auf den Namen. 🍝');
+  </script>
 </body>
 </html>
