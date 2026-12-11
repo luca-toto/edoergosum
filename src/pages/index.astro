@@ -34,6 +34,9 @@ const year = new Date().getFullYear();
   .view h2 { font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600; color:var(--ink); margin-bottom:.6rem; font-family:system-ui, sans-serif; }
   .view p { font-family:system-ui, sans-serif; font-size:.95rem; color:var(--muted); line-height:1.6; }
   @keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .team { display:grid; grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr)); gap:1.2rem; margin-top:.6rem; }
+  .team figure { margin:0; }
+  .role { display:block; font-family:system-ui, sans-serif; font-size:.85rem; color:var(--muted); margin-top:.15rem; }
   .portrait { display:block; width:min(22rem, 100%); height:auto; margin:.6rem auto 0; border-radius:14px; }
   .caption { margin-top:.6rem; font-family:Georgia, serif !important; font-size:1.1rem !important; color:var(--ink) !important; }
   .map { margin-top:1rem; width:100%; aspect-ratio:16/10; border:0; border-radius:14px; box-shadow:0 2px 14px rgba(0,0,0,.08); }
@@ -75,8 +78,16 @@ const year = new Date().getFullYear();
   <div class="views">
     <section class="view" id="view-uberuns" hidden>
       <h2>Über uns</h2>
-      <img class="portrait" src="luca.jpg" width="800" height="800" loading="lazy" alt="Illustration von Luca Toto">
-      <p class="caption">Luca Toto</p>
+      <div class="team">
+        <figure>
+          <img class="portrait" src="luca.jpg" width="800" height="800" loading="lazy" alt="Illustration von Luca Toto">
+          <figcaption class="caption">Luca Toto</figcaption>
+        </figure>
+        <figure>
+          <img class="portrait" src="alex.jpg" width="800" height="800" loading="lazy" alt="Illustration von Alex">
+          <figcaption class="caption">Alex<span class="role">Assistentin</span></figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="view" id="view-handelsregister" hidden>
